@@ -29,9 +29,7 @@ export const CompendiumShowcase = () => {
               <ul className="space-y-6">
                 {[
                   { title: "Share it your way", desc: "Send recipes to friends and followers through your favorite platforms." },
-                  { title: "Set your price", desc: "Offer a recipe for free or choose what it costs to view." },
-                  { title: "Made for food lovers", desc: "Keep your recipes in circulation and let great cooking travel." }
-                ].map((item, index) => (
+                  { title: "Set your price", desc: "Offer a recipe for free or choose to sell it" },                ].map((item, index) => (
                   <motion.li 
                     key={index}
                     initial={{ opacity: 0, y: 20 }}

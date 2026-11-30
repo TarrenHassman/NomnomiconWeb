@@ -1,16 +1,49 @@
-# React + Vite
+# Nomnomicon Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Vite site is hosted on Firebase Hosting. Requests under `/api/` are routed
+to the `nomnomicon-api` Cloud Run service in `us-central1`, which runs the
+FastAPI recommendation server from the sibling `machineLearning` repository.
+See [the API documentation](../../machineLearning/API.md) for request and
+response details. The deployed sample index is not the full recipe dataset.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+In the `machineLearning` directory, create a Python environment, install
+`recipe-requirements.txt`, and run:
 
-## React Compiler
+```bash
+uvicorn server:app --host 127.0.0.1 --port 8000
+```
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+The first startup downloads the `all-MiniLM-L6-v2` model. In this directory,
+run `npm install` and `npm run dev`. Vite proxies `/api/` to the local API;
+check it at `http://localhost:5173/api/health`. To test the API routes, install
+`httpx` in the Python environment and run `python -m unittest -v test_server`
+from `machineLearning`.
 
-## Expanding the ESLint configuration
+## Deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Cloud Run requires a Firebase Blaze project with billing enabled, the Cloud Run,
+Cloud Build and Artifact Registry APIs enabled, the Google Cloud CLI, and
+permissions to deploy and allow public invocations. Deploy the API first from
+`machineLearning`:
+
+```bash
+gcloud run deploy nomnomicon-api --source . --project nomnomicon-6fb2f --region us-central1 --allow-unauthenticated --memory 2Gi --cpu 2 --max-instances 2
+```
+
+The image includes the sample index and downloads the default embedding model
+at build time. Rebuild the image when changing the index or model, and ensure
+the index was generated using the same model. Then build and deploy Hosting
+from this directory:
+
+```bash
+npm ci
+npm run build
+npx firebase deploy --only hosting --project nomnomicon-6fb2f
+```
+
+Verify `https://nomnomicon-6fb2f.web.app/api/health` and send API requests to
+the same origin. The Cloud Run service is publicly invokable, including through
+its own URL. Cloud Run and build usage can incur charges. The Hosting rewrite
+and deployment command must use the same service name and region.
