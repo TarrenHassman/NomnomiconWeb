@@ -6,7 +6,7 @@ import { CompendiumShowcase } from './components/CompendiumShowcase'
 import { Footer } from './components/Footer'
 import { SiAppstore, SiGoogleplay } from 'react-icons/si'
 
-const appStoreUrl = import.meta.env.VITE_APP_STORE_URL || 'https://apps.apple.com/search?term=Nomnomicon'
+const appStoreUrl = 'https://apps.apple.com/us/app/nomnomicon/id6755552084'
 
 function App() {
   return (

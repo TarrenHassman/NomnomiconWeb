@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+data/
+FoodData_Central_csv_*/

@@ -4,7 +4,9 @@ The Vite site is hosted on Firebase Hosting. Requests under `/api/` are routed
 to the `nomnomicon-api` Cloud Run service in `us-central1`, which runs the
 FastAPI recommendation server from the sibling `machineLearning` repository.
 See [the API documentation](../../machineLearning/API.md) for request and
-response details. The deployed sample index is not the full recipe dataset.
+response details. The index is built from every row of
+`~/Downloads/archive/recipes_dataset.csv` by default. Rebuild it before deploying
+the API after changing the source CSV.
 
 ## Local development
 
