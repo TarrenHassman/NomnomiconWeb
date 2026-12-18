@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from fastembed import TextEmbedding
 
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
+MODEL_NAME = "BAAI/bge-large-en-v1.5"
 
 # food.csv data_type -> label used by the USDA search API (and the Flutter DataTypeEnum).
 DATA_TYPES = {

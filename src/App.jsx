@@ -16,7 +16,6 @@ function App() {
       <main className="max-w-6xl mx-auto px-6">
         <Hero />
         <MockupShowcase />
-        <FoodSearch />
         <section className="relative z-30 -mt-36 pb-12" aria-labelledby="download-heading">
           <div className="mx-auto max-w-3xl rounded-4xl border border-white/70 bg-white/70 px-7 py-8 text-center shadow-2xl shadow-nom-brown/15 backdrop-blur-xl md:px-14 md:py-10">
             <h2 id="download-heading" className="mb-4 text-2xl font-bold md:text-3xl">
@@ -54,7 +53,8 @@ function App() {
             </div>
           </div>
         </section>
-        <CompendiumShowcase />
+        <CompendiumShowcase />  
+
       </main>
       <Footer />
     </div>
