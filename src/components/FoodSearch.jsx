@@ -96,7 +96,7 @@ export const FoodSearch = () => {
                 <div className="p-5">
                   <h3 className="text-lg font-bold leading-tight">{recipe.title}</h3>
                   {recipe.matched_terms?.length > 0 && (
-                    <p class="mt-2 text-sm text-nom-brown/65">
+                    <p className="mt-2 text-sm text-nom-brown/65">
                       Matches: {recipe.matched_terms.join(', ')}
                     </p>
                   )}
